@@ -636,15 +636,23 @@ class ComponentVisitor(BaseVisitor):
         else:
             raise RuntimeError
 
+        rule = self.compiler.env.property_rules.lookup_property(prop_name)
+        if rule is None:
+            self.msg.fatal(
+                "Unrecognized property '%s'" % prop_name,
+                prop_src_ref
+            )
+
         indexed_tokens = [name_token for name_token, array_suffixes, _ in ref_elements if array_suffixes]
         if indexed_tokens:
             # Indexed references modify a single array element, making the
             # array heterogeneous. Only allow properties that cannot alter a
             # component's structure, so that all array elements are guaranteed
             # to remain structurally identical (size, addressing, field layout).
-            if prop_name != "reset":
+            if not rule.indexed_dyn_assign_allowed:
                 self.msg.fatal(
-                    "Use of array suffixes in dynamic property assignments is only supported for the 'reset' property",
+                    "Use of array suffixes in dynamic property assignments to property '%s' is not supported"
+                    % prop_name,
                     prop_src_ref
                 )
             if len(indexed_tokens) > 1:
@@ -719,12 +727,6 @@ class ComponentVisitor(BaseVisitor):
             is_first_lvl = False
 
         # Path traversal is done. current_component is the assignment target
-        rule = self.compiler.env.property_rules.lookup_property(prop_name)
-        if rule is None:
-            self.msg.fatal(
-                "Unrecognized property '%s'" % prop_name,
-                prop_src_ref
-            )
 
         # Is dynamic assignment allowed?
         if not rule.dyn_assign_allowed:

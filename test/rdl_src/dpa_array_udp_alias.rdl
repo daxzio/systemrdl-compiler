@@ -1,0 +1,14 @@
+property reg_alias {
+    component = reg;
+    type = string;
+};
+
+addrmap top {
+    reg {
+        reg_alias = "DEFAULT";
+        field { sw = rw; hw = r; } f[7:0] = 0;
+    } DCDC_TRIM[4] @ 0x00;
+
+    DCDC_TRIM[0]->reg_alias = "OTP_SHADOW_0";
+    DCDC_TRIM[1]->reg_alias = "OTP_SHADOW_1";
+};

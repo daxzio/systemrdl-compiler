@@ -24,6 +24,7 @@ class Prop_name(PropertyRule):
     valid_types = (str,)
     default = ""
     dyn_assign_allowed = True
+    indexed_dyn_assign_allowed = True
     mutex_group = None
 
     def get_default(self, node: m_node.Node) -> str:
@@ -43,6 +44,7 @@ class Prop_desc(PropertyRule):
     valid_types = (str,)
     default = None
     dyn_assign_allowed = True
+    indexed_dyn_assign_allowed = True
     mutex_group = None
 
 
@@ -56,6 +58,7 @@ class Prop_dontcompare(PropertyRule):
     valid_types = (int, bool,)
     default = False
     dyn_assign_allowed = True
+    indexed_dyn_assign_allowed = True
 
     def assign_value(self, comp_def: comp.Component, value: Any, src_ref: 'SourceRefBase') -> None:
         super().assign_value(comp_def, value, src_ref)
@@ -138,6 +141,7 @@ class Prop_donttest(PropertyRule):
     valid_types = (int, bool,)
     default = False
     dyn_assign_allowed = True
+    indexed_dyn_assign_allowed = True
 
     def assign_value(self, comp_def: comp.Component, value: Any, src_ref: 'SourceRefBase') -> None:
         super().assign_value(comp_def, value, src_ref)
@@ -210,6 +214,7 @@ class Prop_hdl_path(PropertyRule):
     valid_types = (str,)
     default = None
     dyn_assign_allowed = True
+    indexed_dyn_assign_allowed = True
 
 
 class Prop_hdl_path_gate(PropertyRule):
@@ -217,6 +222,7 @@ class Prop_hdl_path_gate(PropertyRule):
     valid_types = (str,)
     default = None
     dyn_assign_allowed = True
+    indexed_dyn_assign_allowed = True
 
 
 class Prop_hdl_path_gate_slice(PropertyRule):
@@ -224,6 +230,7 @@ class Prop_hdl_path_gate_slice(PropertyRule):
     valid_types = (rdltypes.ArrayedType(str),)
     default = None
     dyn_assign_allowed = True
+    indexed_dyn_assign_allowed = True
 
 
 class Prop_hdl_path_slice(PropertyRule):
@@ -231,6 +238,7 @@ class Prop_hdl_path_slice(PropertyRule):
     valid_types = (rdltypes.ArrayedType(str),)
     default = None
     dyn_assign_allowed = True
+    indexed_dyn_assign_allowed = True
 
 
 #===============================================================================
@@ -264,6 +272,7 @@ class Prop_sync(PropertyRuleBoolPair):
     valid_types = (bool,)
     default = True
     dyn_assign_allowed = True
+    indexed_dyn_assign_allowed = True
     mutex_group = "N"
 
     opposite_property = "async"
@@ -278,6 +287,7 @@ class Prop_async(PropertyRuleBoolPair):
     valid_types = (bool,)
     default = False
     dyn_assign_allowed = True
+    indexed_dyn_assign_allowed = True
     mutex_group = "N"
 
     opposite_property = "sync"
@@ -294,6 +304,7 @@ class Prop_cpuif_reset(PropertyRule):
     valid_types = (bool,)
     default = False
     dyn_assign_allowed = True
+    indexed_dyn_assign_allowed = True
 
     def validate(self, node: m_node.Node, value: Any) -> None:
         if value is True:
@@ -316,6 +327,7 @@ class Prop_field_reset(PropertyRule):
     valid_types = (bool,)
     default = False
     dyn_assign_allowed = True
+    indexed_dyn_assign_allowed = True
 
     def validate(self, node: m_node.Node, value: Any) -> None:
         if value is True:
@@ -336,6 +348,7 @@ class Prop_activelow(PropertyRule):
     valid_types = (bool,)
     default = False
     dyn_assign_allowed = True
+    indexed_dyn_assign_allowed = True
     mutex_group = "A"
 
 
@@ -348,6 +361,7 @@ class Prop_activehigh(PropertyRule):
     valid_types = (bool,)
     default = False
     dyn_assign_allowed = True
+    indexed_dyn_assign_allowed = True
     mutex_group = "A"
 
 #===============================================================================
@@ -377,6 +391,7 @@ class Prop_sw(PropertyRule):
     valid_types = (rdltypes.AccessType,)
     default = rdltypes.AccessType.rw
     dyn_assign_allowed = True
+    indexed_dyn_assign_allowed = True
 
 #-------------------------------------------------------------------------------
 # Hardware Signal Properties
@@ -390,6 +405,7 @@ class Prop_next(PropertyRule):
     valid_types = (comp.Field, comp.Signal, rdltypes.PropertyReference,)
     default = None
     dyn_assign_allowed = True
+    indexed_dyn_assign_allowed = True
 
     def validate(self, node: m_node.Node, value: Any) -> None:
         assert isinstance(node, m_node.FieldNode)
@@ -428,6 +444,7 @@ class Prop_reset(PropertyRule):
     valid_types = (int, comp.Field, comp.Signal, rdltypes.PropertyReference,)
     default = None
     dyn_assign_allowed = True
+    indexed_dyn_assign_allowed = True
 
     def validate(self, node: m_node.Node, value: Any) -> None:
         assert isinstance(node, m_node.FieldNode)
@@ -468,6 +485,7 @@ class Prop_resetsignal(PropertyRule):
     valid_types = (comp.Signal,)
     default = None
     dyn_assign_allowed = True
+    indexed_dyn_assign_allowed = True
 
     def validate(self, node: m_node.Node, value: Any) -> None:
         assert isinstance(value, m_node.SignalNode)
@@ -508,6 +526,7 @@ class Prop_rclr(PropertyRule):
     valid_types = (bool,)
     default = False
     dyn_assign_allowed = True
+    indexed_dyn_assign_allowed = True
     mutex_group = "P"
 
     def get_default(self, node: m_node.Node) -> bool:
@@ -539,6 +558,7 @@ class Prop_rset(PropertyRule):
     valid_types = (bool,)
     default = False
     dyn_assign_allowed = True
+    indexed_dyn_assign_allowed = True
     mutex_group = "P"
 
     def get_default(self, node: m_node.Node) -> bool:
@@ -570,6 +590,7 @@ class Prop_onread(PropertyRule):
     valid_types = (rdltypes.OnReadType,)
     default = None
     dyn_assign_allowed = True
+    indexed_dyn_assign_allowed = True
     mutex_group = "P"
 
     def get_default(self, node: m_node.Node) -> Optional[rdltypes.OnReadType]:
@@ -612,6 +633,7 @@ class Prop_woclr(PropertyRule):
     valid_types = (bool,)
     default = False
     dyn_assign_allowed = True
+    indexed_dyn_assign_allowed = True
     mutex_group = "B"
 
     def get_default(self, node: m_node.Node) -> bool:
@@ -643,6 +665,7 @@ class Prop_woset(PropertyRule):
     valid_types = (bool,)
     default = False
     dyn_assign_allowed = True
+    indexed_dyn_assign_allowed = True
     mutex_group = "B"
 
     def get_default(self, node: m_node.Node) -> bool:
@@ -674,6 +697,7 @@ class Prop_onwrite(PropertyRule):
     valid_types = (rdltypes.OnWriteType,)
     default = None
     dyn_assign_allowed = True
+    indexed_dyn_assign_allowed = True
     mutex_group = "B"
 
     def get_default(self, node: m_node.Node) -> Optional[rdltypes.OnWriteType]:
@@ -748,6 +772,7 @@ class Prop_swwe(PropertyRule):
     valid_types = (bool, comp.Signal, comp.Field, rdltypes.PropertyReference,)
     default = False
     dyn_assign_allowed = True
+    indexed_dyn_assign_allowed = True
     mutex_group = "R"
 
     def validate(self, node: m_node.Node, value: Any) -> None:
@@ -766,6 +791,7 @@ class Prop_swwel(PropertyRule):
     valid_types = (bool, comp.Signal, comp.Field, rdltypes.PropertyReference,)
     default = False
     dyn_assign_allowed = True
+    indexed_dyn_assign_allowed = True
     mutex_group = "R"
 
     def validate(self, node: m_node.Node, value: Any) -> None:
@@ -784,6 +810,7 @@ class Prop_swmod(PropertyRule):
     valid_types = (bool,)
     default = False
     dyn_assign_allowed = True
+    indexed_dyn_assign_allowed = True
 
 
 class Prop_swacc(PropertyRule):
@@ -796,6 +823,7 @@ class Prop_swacc(PropertyRule):
     valid_types = (bool,)
     default = False
     dyn_assign_allowed = True
+    indexed_dyn_assign_allowed = True
 
 
 class Prop_singlepulse(PropertyRule):
@@ -810,6 +838,7 @@ class Prop_singlepulse(PropertyRule):
     valid_types = (bool,)
     default = False
     dyn_assign_allowed = True
+    indexed_dyn_assign_allowed = True
 
     def validate(self, node: m_node.Node, value: Any) -> None:
         assert isinstance(node, m_node.FieldNode)
@@ -861,6 +890,7 @@ class Prop_we(PropertyRule):
     valid_types = (bool, comp.Signal, comp.Field, rdltypes.PropertyReference,)
     default = False
     dyn_assign_allowed = True
+    indexed_dyn_assign_allowed = True
     mutex_group = "C"
 
     def validate(self, node: m_node.Node, value: Any) -> None:
@@ -894,6 +924,7 @@ class Prop_wel(PropertyRule):
     valid_types = (bool, comp.Signal, comp.Field, rdltypes.PropertyReference,)
     default = False
     dyn_assign_allowed = True
+    indexed_dyn_assign_allowed = True
     mutex_group = "C"
 
     def validate(self, node: m_node.Node, value: Any) -> None:
@@ -927,6 +958,7 @@ class Prop_anded(PropertyRule):
     valid_types = (bool,)
     default = False
     dyn_assign_allowed = True
+    indexed_dyn_assign_allowed = True
 
 
 class Prop_ored(PropertyRule):
@@ -934,6 +966,7 @@ class Prop_ored(PropertyRule):
     valid_types = (bool,)
     default = False
     dyn_assign_allowed = True
+    indexed_dyn_assign_allowed = True
 
 
 class Prop_xored(PropertyRule):
@@ -941,6 +974,7 @@ class Prop_xored(PropertyRule):
     valid_types = (bool,)
     default = False
     dyn_assign_allowed = True
+    indexed_dyn_assign_allowed = True
 
 #- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 class Prop_fieldwidth(PropertyRule):
@@ -962,6 +996,7 @@ class Prop_hwclr(PropertyRule):
     valid_types = (bool, comp.Signal, comp.Field, rdltypes.PropertyReference,)
     default = False
     dyn_assign_allowed = True
+    indexed_dyn_assign_allowed = True
 
     def validate(self, node: m_node.Node, value: Any) -> None:
         self._validate_ref_width_is_1(node, value)
@@ -973,6 +1008,7 @@ class Prop_hwset(PropertyRule):
     valid_types = (bool, comp.Signal, comp.Field, rdltypes.PropertyReference,)
     default = False
     dyn_assign_allowed = True
+    indexed_dyn_assign_allowed = True
 
     def validate(self, node: m_node.Node, value: Any) -> None:
         self._validate_ref_width_is_1(node, value)
@@ -984,6 +1020,7 @@ class Prop_hwenable(PropertyRule):
     valid_types = (comp.Field, comp.Signal, rdltypes.PropertyReference,)
     default = None
     dyn_assign_allowed = True
+    indexed_dyn_assign_allowed = True
     mutex_group = "D"
 
     def validate(self, node: m_node.Node, value: Any) -> None:
@@ -997,6 +1034,7 @@ class Prop_hwmask(PropertyRule):
     valid_types = (comp.Field, comp.Signal, rdltypes.PropertyReference,)
     default = None
     dyn_assign_allowed = True
+    indexed_dyn_assign_allowed = True
     mutex_group = "D"
 
     def validate(self, node: m_node.Node, value: Any) -> None:
@@ -1014,6 +1052,7 @@ class Prop_counter(PropertyRule):
     valid_types = (bool,)
     default = False
     dyn_assign_allowed = True
+    indexed_dyn_assign_allowed = True
     mutex_group = "E"
 
 
@@ -1036,6 +1075,7 @@ class Prop_threshold(CounterProperty):
     valid_types = (int, bool, comp.Signal, comp.Field, rdltypes.PropertyReference,)
     default = False
     dyn_assign_allowed = True
+    indexed_dyn_assign_allowed = True
     mutex_group = "incrthreshold alias"
 
     def assign_value(self, comp_def: comp.Component, value: Any, src_ref: 'SourceRefBase') -> None:
@@ -1060,6 +1100,7 @@ class Prop_saturate(CounterProperty):
     valid_types = (int, bool, comp.Signal, comp.Field, rdltypes.PropertyReference,)
     default = False
     dyn_assign_allowed = True
+    indexed_dyn_assign_allowed = True
     mutex_group = "incrsaturate alias"
 
     def assign_value(self, comp_def: comp.Component, value: Any, src_ref: 'SourceRefBase') -> None:
@@ -1081,6 +1122,7 @@ class Prop_incrthreshold(CounterProperty):
     valid_types = (int, bool, comp.Signal, comp.Field, rdltypes.PropertyReference,)
     default = False
     dyn_assign_allowed = True
+    indexed_dyn_assign_allowed = True
     mutex_group = "incrthreshold alias"
 
     def assign_value(self, comp_def: comp.Component, value: Any, src_ref: 'SourceRefBase') -> None:
@@ -1102,6 +1144,7 @@ class Prop_incrsaturate(CounterProperty):
     valid_types = (int, bool, comp.Signal, comp.Field, rdltypes.PropertyReference,)
     default = False
     dyn_assign_allowed = True
+    indexed_dyn_assign_allowed = True
     mutex_group = "incrsaturate alias"
 
     def assign_value(self, comp_def: comp.Component, value: Any, src_ref: 'SourceRefBase') -> None:
@@ -1123,6 +1166,7 @@ class Prop_overflow(CounterProperty):
     valid_types = (bool,)
     default = False
     dyn_assign_allowed = True
+    indexed_dyn_assign_allowed = True
 
     def validate(self, node: m_node.Node, value: Any) -> None:
         super().validate(node, value)
@@ -1140,6 +1184,7 @@ class Prop_underflow(CounterProperty):
     valid_types = (bool,)
     default = False
     dyn_assign_allowed = True
+    indexed_dyn_assign_allowed = True
 
     def validate(self, node: m_node.Node, value: Any) -> None:
         super().validate(node, value)
@@ -1157,6 +1202,7 @@ class Prop_incr(CounterProperty):
     valid_types = (comp.Signal, comp.Field, rdltypes.PropertyReference,)
     default = None
     dyn_assign_allowed = True
+    indexed_dyn_assign_allowed = True
 
     def validate(self, node: m_node.Node, value: Any) -> None:
         super().validate(node, value)
@@ -1170,6 +1216,7 @@ class Prop_incrvalue(CounterProperty):
     valid_types = (int, comp.Signal, comp.Field, rdltypes.PropertyReference,)
     default = None
     dyn_assign_allowed = True
+    indexed_dyn_assign_allowed = True
     mutex_group = "F"
 
     def validate(self, node: m_node.Node, value: Any) -> None:
@@ -1193,6 +1240,7 @@ class Prop_incrwidth(CounterProperty):
     valid_types = (int,)
     default = None
     dyn_assign_allowed = True
+    indexed_dyn_assign_allowed = True
     mutex_group = "F"
 
     def validate(self, node: m_node.Node, value: Any) -> None:
@@ -1212,6 +1260,7 @@ class Prop_decrvalue(CounterProperty):
     valid_types = (int, comp.Signal, comp.Field, rdltypes.PropertyReference,)
     default = None
     dyn_assign_allowed = True
+    indexed_dyn_assign_allowed = True
     mutex_group = "G"
 
     def validate(self, node: m_node.Node, value: Any) -> None:
@@ -1234,6 +1283,7 @@ class Prop_decr(CounterProperty):
     valid_types = (comp.Signal, comp.Field, rdltypes.PropertyReference,)
     default = None
     dyn_assign_allowed = True
+    indexed_dyn_assign_allowed = True
 
     def validate(self, node: m_node.Node, value: Any) -> None:
         super().validate(node, value)
@@ -1247,6 +1297,7 @@ class Prop_decrwidth(CounterProperty):
     valid_types = (int,)
     default = None
     dyn_assign_allowed = True
+    indexed_dyn_assign_allowed = True
     mutex_group = "G"
 
     def validate(self, node: m_node.Node, value: Any) -> None:
@@ -1266,6 +1317,7 @@ class Prop_decrsaturate(CounterProperty):
     valid_types = (int, bool, comp.Signal, comp.Field, rdltypes.PropertyReference,)
     default = False
     dyn_assign_allowed = True
+    indexed_dyn_assign_allowed = True
 
     def validate(self, node: m_node.Node, value: Any) -> None:
         super().validate(node, value)
@@ -1279,6 +1331,7 @@ class Prop_decrthreshold(PropertyRule):
     valid_types = (int, bool, comp.Signal, comp.Field, rdltypes.PropertyReference,)
     default = False
     dyn_assign_allowed = True
+    indexed_dyn_assign_allowed = True
 
     def validate(self, node: m_node.Node, value: Any) -> None:
         super().validate(node, value)
@@ -1295,6 +1348,7 @@ class Prop_intr(PropertyRule):
     valid_types = (bool,)
     default = False
     dyn_assign_allowed = True
+    indexed_dyn_assign_allowed = True
     mutex_group = "E"
 
 
@@ -1303,6 +1357,7 @@ class Prop_intr_type(PropertyRule):
     valid_types = (rdltypes.InterruptType,)
     default = None
     dyn_assign_allowed = True
+    indexed_dyn_assign_allowed = True
 
     @classmethod
     def get_name_cls(cls) -> str:
@@ -1323,6 +1378,7 @@ class Prop_enable(PropertyRule):
     valid_types = (comp.Field, comp.Signal, rdltypes.PropertyReference,)
     default = None
     dyn_assign_allowed = True
+    indexed_dyn_assign_allowed = True
     mutex_group = "J"
 
     def validate(self, node: m_node.Node, value: Any) -> None:
@@ -1342,6 +1398,7 @@ class Prop_mask(PropertyRule):
     valid_types = (comp.Field, comp.Signal, rdltypes.PropertyReference,)
     default = None
     dyn_assign_allowed = True
+    indexed_dyn_assign_allowed = True
     mutex_group = "J"
 
     def validate(self, node: m_node.Node, value: Any) -> None:
@@ -1361,6 +1418,7 @@ class Prop_haltenable(PropertyRule):
     valid_types = (comp.Field, comp.Signal, rdltypes.PropertyReference,)
     default = None
     dyn_assign_allowed = True
+    indexed_dyn_assign_allowed = True
     mutex_group = "K"
 
     def validate(self, node: m_node.Node, value: Any) -> None:
@@ -1380,6 +1438,7 @@ class Prop_haltmask(PropertyRule):
     valid_types = (comp.Field, comp.Signal, rdltypes.PropertyReference,)
     default = None
     dyn_assign_allowed = True
+    indexed_dyn_assign_allowed = True
     mutex_group = "K"
 
     def validate(self, node: m_node.Node, value: Any) -> None:
@@ -1399,6 +1458,7 @@ class Prop_sticky(PropertyRule):
     valid_types = (bool,)
     default = False
     dyn_assign_allowed = True
+    indexed_dyn_assign_allowed = True
     mutex_group = "I"
 
     def validate(self, node: m_node.Node, value: Any) -> None:
@@ -1449,6 +1509,7 @@ class Prop_stickybit(PropertyRule):
     valid_types = (bool,)
     default = False
     dyn_assign_allowed = True
+    indexed_dyn_assign_allowed = True
     mutex_group = "I"
 
     def get_default(self, node: m_node.Node) -> bool:
@@ -1502,6 +1563,7 @@ class Prop_encode(PropertyRule):
     valid_types = (rdltypes.UserEnum,)
     default = None
     dyn_assign_allowed = True
+    indexed_dyn_assign_allowed = True
 
     def validate(self, node: m_node.Node, value: Any) -> None:
         assert isinstance(node, m_node.FieldNode)
@@ -1520,6 +1582,7 @@ class Prop_precedence(PropertyRule):
     valid_types = (rdltypes.PrecedenceType,)
     default = rdltypes.PrecedenceType.sw
     dyn_assign_allowed = True
+    indexed_dyn_assign_allowed = True
 
 
 class Prop_paritycheck(PropertyRule):
@@ -1628,6 +1691,7 @@ class Prop_bigendian(PropertyRuleBoolPair):
     valid_types = (bool,)
     default = False # Default both to false unless one is explicitly set
     dyn_assign_allowed = True
+    indexed_dyn_assign_allowed = True
     mutex_group = "L"
 
     opposite_property = "littleendian"
@@ -1638,6 +1702,7 @@ class Prop_littleendian(PropertyRuleBoolPair):
     valid_types = (bool,)
     default = False # Default both to false unless one is explicitly set
     dyn_assign_allowed = True
+    indexed_dyn_assign_allowed = True
     mutex_group = "L"
 
     opposite_property = "bigendian"

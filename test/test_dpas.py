@@ -331,12 +331,71 @@ class TestDPAs(RDLSourceTestCase):
         self.assertEqual(names["top.rf[2].r1.f"], "SHARED")
         self.assertEqual(names["top.rf[3].r1.f"], "SHARED")
 
-    def test_indexed_dpa_reset_rejects_non_reset(self):
+    def test_indexed_dpa_rejects_ispresent(self):
         self.assertRDLCompileError(
             ["rdl_err_src/err_dpa_array_non_reset.rdl"],
             "top",
-            "Use of array suffixes in dynamic property assignments is only supported for the 'reset' property"
+            "Use of array suffixes in dynamic property assignments to property 'ispresent' is not supported"
         )
+
+    def test_indexed_dpa_udp_alias_on_reg_array(self):
+        top = self.compile(
+            ["rdl_src/dpa_array_udp_alias.rdl"],
+            "top"
+        )
+
+        aliases = {}
+        for node in top.descendants(unroll=True):
+            if isinstance(node, RegNode) and node.inst_name == "DCDC_TRIM":
+                aliases[node.get_path()] = node.get_property("reg_alias")
+
+        self.assertEqual(aliases["top.DCDC_TRIM[0]"], "OTP_SHADOW_0")
+        self.assertEqual(aliases["top.DCDC_TRIM[1]"], "OTP_SHADOW_1")
+        self.assertEqual(aliases["top.DCDC_TRIM[2]"], "DEFAULT")
+        self.assertEqual(aliases["top.DCDC_TRIM[3]"], "DEFAULT")
+
+    def test_indexed_dpa_field_name_under_reg_array(self):
+        top = self.compile(
+            ["rdl_src/dpa_array_field_name.rdl"],
+            "top"
+        )
+
+        self.assertEqual(
+            top.find_by_path("top.my_reg[1].f").get_property("name"),
+            "elem_one"
+        )
+        self.assertEqual(
+            top.find_by_path("top.my_reg[0].f").get_property("name"),
+            "f"
+        )
+
+    def test_indexed_dpa_udp_on_2d_reg_array(self):
+        top = self.compile(
+            ["rdl_src/dpa_array_2d_udp.rdl"],
+            "top"
+        )
+
+        self.assertEqual(
+            top.find_by_path("top.my_reg[1][0]").get_property("reg_alias"),
+            "R10"
+        )
+        self.assertIsNone(top.find_by_path("top.my_reg[0][0]").get_property("reg_alias"))
+
+    def test_indexed_dpa_udp_whole_array_propagates(self):
+        top = self.compile(
+            ["rdl_src/dpa_array_udp_propagate.rdl"],
+            "top"
+        )
+
+        aliases = {}
+        for node in top.descendants(unroll=True):
+            if isinstance(node, RegNode) and node.inst_name == "r1":
+                aliases[node.get_path()] = node.get_property("reg_alias")
+
+        self.assertEqual(aliases["top.rf[0].r1"], "SHARED")
+        self.assertEqual(aliases["top.rf[1].r1"], "SHARED")
+        self.assertEqual(aliases["top.rf[2].r1"], "SHARED")
+        self.assertEqual(aliases["top.rf[3].r1"], "SHARED")
 
     def test_indexed_dpa_reset_rejects_oob_index(self):
         self.assertRDLCompileError(

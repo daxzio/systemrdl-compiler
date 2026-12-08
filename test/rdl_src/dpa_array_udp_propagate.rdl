@@ -1,0 +1,15 @@
+property reg_alias {
+    component = reg;
+    type = string;
+};
+
+addrmap top {
+    regfile {
+        reg {
+            field { sw = rw; hw = r; } f[3:0] = 0;
+        } r1;
+    } rf[4];
+
+    rf[1].r1->reg_alias = "ONE";
+    rf.r1->reg_alias = "SHARED";
+};

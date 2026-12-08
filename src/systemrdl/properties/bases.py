@@ -28,6 +28,10 @@ class PropertyRule:
     # Whether dynamic assignments are allowed to be made to this property
     dyn_assign_allowed: bool = True
 
+    # Whether indexed dynamic assignments (e.g. my_reg[0]->prop) are allowed.
+    # Only properties that cannot change size, address, or field layout.
+    indexed_dyn_assign_allowed: bool = False
+
     # Group string in which this property is mutually exclusive
     mutex_group: Optional[str] = None
 

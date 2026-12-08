@@ -16,6 +16,8 @@ class UserProperty(PropertyRule):
     """
     Base-class for user-defined properties
     """
+    indexed_dyn_assign_allowed = True
+
     @property
     def name(self) -> str:
         raise NotImplementedError

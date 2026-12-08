@@ -1,0 +1,12 @@
+property reg_alias {
+    component = reg;
+    type = string;
+};
+
+addrmap top {
+    reg {
+        field { sw = rw; hw = r; } f[3:0] = 0;
+    } my_reg[2][2];
+
+    my_reg[1][0]->reg_alias = "R10";
+};
